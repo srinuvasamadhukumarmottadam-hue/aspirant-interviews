@@ -9,7 +9,7 @@ const rootDirectory = dirname(fileURLToPath(import.meta.url));
 const audioCacheDirectory = resolve(rootDirectory, "audio-cache");
 const ttsService = new IndianTtsService(audioCacheDirectory);
 const port = process.env.PORT !== undefined ? Number(process.env.PORT) : 3000;
-const host = process.env.HOST || "127.0.0.1";
+const host = process.env.HOST || "0.0.0.0";
 const publicFiles = new Set([
   "index.html",
   "style.css",
