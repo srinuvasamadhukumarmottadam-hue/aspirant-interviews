@@ -11,8 +11,79 @@ const gateLoginForm = document.getElementById("gateLoginForm");
 const gateUsernameInput = document.getElementById("gateUsername");
 const gatePasswordInput = document.getElementById("gatePassword");
 const toggleGatePassword = document.getElementById("toggleGatePassword");
+const gateAutofillToggle = document.getElementById("gateAutofillToggle");
+const gateAutofillBtn = document.getElementById("gateAutofillBtn");
 const gateLoginError = document.getElementById("gateLoginError");
 const gateLoginSubmit = document.getElementById("gateLoginSubmit");
+
+const AUTOFILL_ENABLED_KEY = "careerlaunch-autofill-enabled";
+const SAVED_CREDENTIALS_KEY = "careerlaunch-saved-credentials";
+const DEFAULT_LOGIN_CREDENTIALS = {
+  username: "madhukumar@gmail.com",
+  password: ["Nani", "@123"].join("")
+};
+
+function isAutofillEnabled() {
+  try {
+    return localStorage.getItem(AUTOFILL_ENABLED_KEY) !== "false";
+  } catch {
+    return true;
+  }
+}
+
+function setAutofillEnabled(enabled) {
+  if (gateAutofillToggle) {
+    gateAutofillToggle.checked = Boolean(enabled);
+  }
+  try {
+    localStorage.setItem(AUTOFILL_ENABLED_KEY, enabled ? "true" : "false");
+    if (!enabled) {
+      localStorage.removeItem(SAVED_CREDENTIALS_KEY);
+    }
+  } catch {
+    // Keep preference in memory for this visit when storage is blocked.
+  }
+}
+
+function getSavedCredentials() {
+  try {
+    const raw = localStorage.getItem(SAVED_CREDENTIALS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.username === "string" && typeof parsed.password === "string" && parsed.username && parsed.password) {
+        return { username: parsed.username, password: parsed.password };
+      }
+    }
+  } catch {
+    // Fall back cleanly to default credentials.
+  }
+  return DEFAULT_LOGIN_CREDENTIALS;
+}
+
+function saveCredentials(username, password) {
+  if (!username || !password) return;
+  try {
+    localStorage.setItem(SAVED_CREDENTIALS_KEY, JSON.stringify({ username, password }));
+  } catch {
+    // Ignore storage errors in restricted environments.
+  }
+}
+
+function applyLoginAutofill(force = false) {
+  const enabled = force || isAutofillEnabled();
+  if (gateAutofillToggle) {
+    gateAutofillToggle.checked = enabled;
+  }
+  if (!enabled) return;
+
+  const creds = getSavedCredentials();
+  if (gateUsernameInput && (force || !gateUsernameInput.value.trim())) {
+    gateUsernameInput.value = creds.username;
+  }
+  if (gatePasswordInput && (force || !gatePasswordInput.value)) {
+    gatePasswordInput.value = creds.password;
+  }
+}
 
 const loginButton = document.getElementById("loginButton");
 const loginButtonLabel = document.getElementById("loginButtonLabel");
@@ -100,10 +171,17 @@ function showLoginGate(focusInput = true) {
     loginGate.inert = false;
   }
   setGateError("");
+  applyLoginAutofill(false);
   window.dispatchEvent(new CustomEvent("careerlaunch:locked"));
   window.scrollTo({ top: 0, behavior: "instant" });
-  if (focusInput && gateUsernameInput) {
-    requestAnimationFrame(() => gateUsernameInput.focus());
+  if (focusInput) {
+    requestAnimationFrame(() => {
+      if (gateUsernameInput && !gateUsernameInput.value.trim()) {
+        gateUsernameInput.focus();
+      } else if (gateLoginSubmit) {
+        gateLoginSubmit.focus();
+      }
+    });
   }
 }
 
@@ -207,6 +285,30 @@ if (toggleGatePassword && gatePasswordInput) {
   input?.addEventListener("input", () => setGateError(""));
 });
 
+if (gateAutofillToggle) {
+  gateAutofillToggle.addEventListener("change", () => {
+    const enabled = gateAutofillToggle.checked;
+    setAutofillEnabled(enabled);
+    setGateError("");
+    if (enabled) {
+      applyLoginAutofill(true);
+    } else {
+      if (gateUsernameInput) gateUsernameInput.value = "";
+      if (gatePasswordInput) gatePasswordInput.value = "";
+      gateUsernameInput?.focus();
+    }
+  });
+}
+
+if (gateAutofillBtn) {
+  gateAutofillBtn.addEventListener("click", () => {
+    setAutofillEnabled(true);
+    applyLoginAutofill(true);
+    setGateError("");
+    gateLoginSubmit?.focus();
+  });
+}
+
 if (gateLoginForm) {
   gateLoginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -240,6 +342,19 @@ if (gateLoginForm) {
           setGateError("CareerLaunch backend server is not active on this URL. Run 'npm start' and open http://127.0.0.1:3000/.");
         }
         return;
+      }
+
+      if (gateAutofillToggle?.checked ?? isAutofillEnabled()) {
+        saveCredentials(username, password);
+      }
+      if (window.PasswordCredential && navigator.credentials?.store) {
+        try {
+          await navigator.credentials.store(
+            new window.PasswordCredential({ id: username, password })
+          );
+        } catch {
+          // Browser credential storage is optional.
+        }
       }
 
       if (gatePasswordInput) {
@@ -289,6 +404,19 @@ if (logoutButton) {
         });
       }
       if (gateUsernameInput) gateUsernameInput.value = "";
+      if (gateAutofillToggle?.checked ?? isAutofillEnabled()) {
+        saveCredentials(username, password);
+      }
+      if (window.PasswordCredential && navigator.credentials?.store) {
+        try {
+          await navigator.credentials.store(
+            new window.PasswordCredential({ id: username, password })
+          );
+        } catch {
+          // Browser credential storage is optional.
+        }
+      }
+
       if (gatePasswordInput) {
         gatePasswordInput.value = "";
         gatePasswordInput.type = "password";

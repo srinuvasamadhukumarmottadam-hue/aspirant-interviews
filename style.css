@@ -2026,6 +2026,56 @@ body[data-theme="light"] .clean-compose-area .transcription-language select {
   border-color: #8b65f8;
   box-shadow: 0 0 0 3px rgba(139, 101, 248, .22);
 }
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f3f6ff;
+  -webkit-box-shadow: 0 0 0 1000px #0d1324 inset;
+  box-shadow: 0 0 0 1000px #0d1324 inset;
+  caret-color: #f3f6ff;
+  border-color: #8b65f8;
+}
+.auth-autofill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -2px 0 14px;
+}
+.auth-remember-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #aeb7d1;
+  font-size: .8rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+.auth-remember-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: #8b65f8;
+  cursor: pointer;
+}
+.auth-autofill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(139, 101, 248, .38);
+  border-radius: 999px;
+  color: #d6cbff;
+  background: rgba(139, 101, 248, .12);
+  font-size: .75rem;
+  font-weight: 600;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.auth-autofill-btn:hover {
+  color: #ffffff;
+  border-color: #a58eff;
+  background: rgba(139, 101, 248, .24);
+}
 .auth-password-wrap { position: relative; }
 .auth-password-wrap .auth-input { padding-right: 46px; }
 .auth-password-toggle {
@@ -2104,6 +2154,25 @@ body[data-theme="light"] .auth-input {
   color: #1d2640;
   border-color: rgba(47, 57, 91, .2);
   background: #f7f8fd;
+}
+body[data-theme="light"] .auth-input:-webkit-autofill,
+body[data-theme="light"] .auth-input:-webkit-autofill:hover,
+body[data-theme="light"] .auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1d2640;
+  -webkit-box-shadow: 0 0 0 1000px #f7f8fd inset;
+  box-shadow: 0 0 0 1000px #f7f8fd inset;
+  caret-color: #1d2640;
+}
+body[data-theme="light"] .auth-remember-check { color: #495470; }
+body[data-theme="light"] .auth-autofill-btn {
+  color: #4d39ab;
+  border-color: rgba(89, 69, 189, .28);
+  background: #f0edff;
+}
+body[data-theme="light"] .auth-autofill-btn:hover {
+  color: #2f1f7a;
+  border-color: #5945bd;
+  background: #e5dfff;
 }
 body[data-theme="light"] .auth-password-toggle { color: #5a6680; }
 body[data-theme="light"] .auth-password-toggle:hover { color: #1d2640; background: rgba(47, 57, 91, .08); }

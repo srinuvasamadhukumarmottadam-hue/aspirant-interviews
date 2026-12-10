@@ -51,7 +51,7 @@
           Sign in to open the website and start your Indian English AI interview practice.
         </p>
 
-        <form id="gateLoginForm" novalidate>
+        <form id="gateLoginForm" method="post" action="/api/login" autocomplete="on" novalidate>
           <div class="auth-field">
             <label for="gateUsername">Username or Email</label>
             <input type="text" id="gateUsername" name="username" class="auth-input" placeholder="Enter your username or email" autocomplete="username" required>
@@ -64,6 +64,15 @@
                 <i class="bi bi-eye" aria-hidden="true"></i>
               </button>
             </div>
+          </div>
+          <div class="auth-autofill-row">
+            <label class="auth-remember-check" for="gateAutofillToggle">
+              <input type="checkbox" id="gateAutofillToggle" checked>
+              <span>Auto-fill login details</span>
+            </label>
+            <button type="button" class="auth-autofill-btn" id="gateAutofillBtn">
+              <i class="bi bi-magic" aria-hidden="true"></i>Autofill
+            </button>
           </div>
           <div class="auth-error-alert" id="gateLoginError" role="alert" hidden></div>
           <button type="submit" class="btn btn-glow w-100 rounded-pill login-gate-submit" id="gateLoginSubmit">
