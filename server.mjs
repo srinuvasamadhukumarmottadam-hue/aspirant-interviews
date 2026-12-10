@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { INDIAN_VOICES, DEFAULT_INDIAN_VOICE, IndianTtsService } from "./tts-service.mjs";
 
 const rootDirectory = dirname(fileURLToPath(import.meta.url));
+const splineBuildDirectory = resolve(rootDirectory, "node_modules/@splinetool/runtime/build");
+const splineVendorExtensions = new Set([".js", ".wasm", ".png", ".bin", ".json"]);
 const audioCacheDirectory = resolve(rootDirectory, "audio-cache");
 const ttsService = new IndianTtsService(audioCacheDirectory);
 const port = process.env.PORT !== undefined ? Number(process.env.PORT) : 3000;
@@ -16,9 +18,12 @@ const publicFiles = new Set([
   "script.js",
   "api-config.js",
   "auth.js",
+  "hero-spline.js",
+  "interview-robot.js",
   "lip-sync.js",
   "round-coach.js",
   "live-interview.js",
+  "vendor/spline-runtime.js",
   "mouth-fit-check.png",
   "images/interviewer-photo.jpg",
   "images/interviewer-photo-2.jpg",
@@ -28,6 +33,10 @@ const publicFiles = new Set([
   "images/mouth-visemes.png",
   "images/WhatsApp Image 2026-12-05 at 8.53.55 AM - Copy.jpeg",
   "videos/careerlaunch-climb.webm"
+]);
+
+const fileAliases = new Map([
+  ["vendor/spline-runtime.js", "node_modules/@splinetool/runtime/build/runtime.standalone.webgl.js"]
 ]);
 
 const LOCAL_ORIGIN_PATTERN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
@@ -125,13 +134,22 @@ async function serveStaticFile(pathname, request, response, method) {
     sendJson(response, 400, { error: "Invalid file path" }, {}, request);
     return;
   }
-  if (!publicFiles.has(fileName)) {
-    sendJson(response, 404, { error: "Not found" }, {}, request);
-    return;
-  }
-
-  const filePath = resolve(rootDirectory, fileName);
-  if (!filePath.startsWith(`${rootDirectory}${sep}`)) {
+  let filePath;
+  if (publicFiles.has(fileName)) {
+    const resolvedFile = fileAliases.get(fileName) || fileName;
+    filePath = resolve(rootDirectory, resolvedFile);
+    if (!filePath.startsWith(`${rootDirectory}${sep}`)) {
+      sendJson(response, 404, { error: "Not found" }, {}, request);
+      return;
+    }
+  } else if (fileName.startsWith("vendor/") && splineVendorExtensions.has(extname(fileName))) {
+    const vendorRelPath = fileName.slice("vendor/".length);
+    filePath = resolve(splineBuildDirectory, vendorRelPath);
+    if (!filePath.startsWith(`${splineBuildDirectory}${sep}`)) {
+      sendJson(response, 404, { error: "Not found" }, {}, request);
+      return;
+    }
+  } else {
     sendJson(response, 404, { error: "Not found" }, {}, request);
     return;
   }
@@ -146,7 +164,10 @@ async function serveStaticFile(pathname, request, response, method) {
       ".jpg": "image/jpeg",
       ".jpeg": "image/jpeg",
       ".webm": "video/webm",
-      ".mp4": "video/mp4"
+      ".mp4": "video/mp4",
+      ".wasm": "application/wasm",
+      ".bin": "application/octet-stream",
+      ".json": "application/json; charset=utf-8"
     };
     const mimeType = mimeMap[extension] || "text/javascript; charset=utf-8";
     applySecurityHeaders(response, request);

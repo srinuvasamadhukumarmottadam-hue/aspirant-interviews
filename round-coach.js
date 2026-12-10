@@ -1,5 +1,5 @@
 import { getApiBaseUrl } from "./api-config.js";
-import { INTERVIEWER_PROFILES, InterviewerLipSync, wordToVisemes } from "./lip-sync.js";
+import { createInterviewerRobot } from "./interview-robot.js";
 
 const interviewRounds = [
   {
@@ -628,9 +628,8 @@ const topicEntries = [
 
 const roundSelect = document.getElementById("interviewRound");
 const scene = document.getElementById("interviewScene");
-const interviewerPhoto = document.querySelector(".interviewer-photo");
-const interviewerCanvas = document.getElementById("interviewerCanvas");
-const interviewerPhotoPlaceholder = document.querySelector(".interviewer-photo-placeholder");
+const interviewerRobotCanvas = document.getElementById("interviewerRobotCanvas");
+const interviewerRobot = createInterviewerRobot(scene, interviewerRobotCanvas);
 const questionText = document.getElementById("roundQuestion");
 const hrPromptProgress = document.getElementById("hrPromptProgress");
 const hrPromptControls = document.getElementById("hrPromptControls");
@@ -651,18 +650,6 @@ const transcriptionLanguage = document.getElementById("transcriptionLanguage");
 const participantMicStatus = document.getElementById("participantMicStatus");
 const participantMicIcon = document.getElementById("participantMicIcon");
 const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-const lipSync = interviewerCanvas ? new InterviewerLipSync(interviewerCanvas) : null;
-
-const updateInterviewerPhoto = () => {
-  const hasPhoto = interviewerPhoto.complete && interviewerPhoto.naturalWidth > 0;
-  interviewerPhoto.hidden = !hasPhoto;
-  if (interviewerCanvas) interviewerCanvas.hidden = !hasPhoto;
-  interviewerPhotoPlaceholder.hidden = hasPhoto;
-};
-interviewerPhoto.addEventListener("load", updateInterviewerPhoto);
-interviewerPhoto.addEventListener("error", updateInterviewerPhoto);
-updateInterviewerPhoto();
 
 // Populate unified Round + Subject dropdown
 function populateTopicSelector() {
@@ -693,8 +680,7 @@ let speechRequestId = 0;
 let currentAudio = null;
 let audioContext = null;
 let audioAnalyser = null;
-let audioSourceMap = new WeakMap();
-let fallbackMouthTimer = null;
+const audioSourceMap = new WeakMap();
 let speechRecognition = null;
 let isListening = false;
 let isRecognitionStarting = false;
@@ -710,32 +696,8 @@ function getCurrentPrompt() {
   return prompts[Math.max(0, Math.min(prompts.length - 1, activePromptIndex))];
 }
 
-function clearFallbackMouthTimers() {
-  clearTimeout(fallbackMouthTimer);
-  fallbackMouthTimer = null;
-}
-
-function runFallbackWordMouth(word, durationMs, requestId) {
-  clearFallbackMouthTimers();
-  if (!lipSync || requestId !== speechRequestId) return;
-  const visemes = wordToVisemes(word);
-  const stepMs = Math.max(55, Math.round(durationMs / visemes.length));
-  let idx = 0;
-  function step() {
-    if (requestId !== speechRequestId) return;
-    if (idx >= visemes.length) {
-      lipSync.setFallbackViseme("slight");
-      return;
-    }
-    lipSync.setFallbackViseme(visemes[idx++].viseme);
-    fallbackMouthTimer = setTimeout(step, stepMs);
-  }
-  step();
-}
-
 function resetSampleSpeech(cancelAudio = true) {
   speechRequestId += 1;
-  clearFallbackMouthTimers();
   if (cancelAudio) {
     if (currentAudio) {
       try {
@@ -747,12 +709,15 @@ function resetSampleSpeech(cancelAudio = true) {
       window.speechSynthesis.cancel();
     }
   }
-  lipSync?.stopSpeaking();
+  interviewerRobot?.stopSpeaking();
   scene.classList.remove("is-speaking");
   speakButton.innerHTML = '<i class="bi bi-volume-up me-2" aria-hidden="true"></i>Play interviewer question';
   speakButton.setAttribute("aria-pressed", "false");
   hearAnswerButton.innerHTML = '<i class="bi bi-volume-up me-2" aria-hidden="true"></i>Hear example answer';
   hearAnswerButton.setAttribute("aria-pressed", "false");
+  if (speechNote) {
+    speechNote.textContent = "Clear Indian English AI voice with live 3D gestures.";
+  }
 }
 
 function updateQuestionUI() {
@@ -786,12 +751,6 @@ function showTopic(topicIndex, promptIndex = 0) {
 
   roundSelect.value = topic.id;
   scene.dataset.persona = data.persona;
-  const profileKey = data.interviewerProfile || "interviewer1";
-  const targetPhotoSrc = INTERVIEWER_PROFILES[profileKey]?.photoUrl || "./images/interviewer-photo.jpg";
-  if (!interviewerPhoto.getAttribute("src")?.endsWith(targetPhotoSrc.slice(2))) {
-    interviewerPhoto.src = targetPhotoSrc;
-  }
-  lipSync?.setProfile(profileKey);
   document.getElementById("roundProgress").textContent = `${activeTopicIndex + 1} of ${topicEntries.length}`;
   document.getElementById("previousRound").disabled = activeTopicIndex === 0;
   document.getElementById("nextRound").disabled = activeTopicIndex === topicEntries.length - 1;
@@ -949,25 +908,25 @@ populateVoices();
 window.speechSynthesis?.addEventListener?.("voiceschanged", populateVoices);
 
 function ensureAudioAnalyser(audioElement) {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return null;
-  if (!audioContext) {
-    audioContext = new AudioCtx();
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!audioContext) audioContext = new AudioCtx();
+    if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+    if (!audioSourceMap.has(audioElement)) {
+      const source = audioContext.createMediaElementSource(audioElement);
+      const analyser = audioContext.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.45;
+      source.connect(analyser);
+      analyser.connect(audioContext.destination);
+      audioSourceMap.set(audioElement, analyser);
+      audioAnalyser = analyser;
+    }
+    return audioSourceMap.get(audioElement) || audioAnalyser;
+  } catch {
+    return null;
   }
-  if (audioContext.state === "suspended") {
-    audioContext.resume().catch(() => {});
-  }
-  if (!audioSourceMap.has(audioElement)) {
-    const source = audioContext.createMediaElementSource(audioElement);
-    const analyser = audioContext.createAnalyser();
-    analyser.fftSize = 1024;
-    analyser.smoothingTimeConstant = 0.45;
-    source.connect(analyser);
-    analyser.connect(audioContext.destination);
-    audioSourceMap.set(audioElement, analyser);
-    audioAnalyser = analyser;
-  }
-  return audioSourceMap.get(audioElement) || audioAnalyser;
 }
 
 function speakWithBrowserFallback(text, button, activeLabel, requestId) {
@@ -988,15 +947,11 @@ function speakWithBrowserFallback(text, button, activeLabel, requestId) {
   utterance.onstart = () => {
     if (requestId !== speechRequestId) return;
     scene.classList.add("is-speaking");
-    lipSync?.startSpeaking([]);
-    lipSync?.setFallbackViseme("slight");
+    interviewerRobot?.attachAudio(null, null);
+    interviewerRobot?.startSpeaking();
     button.innerHTML = `<i class="bi bi-stop-fill me-2" aria-hidden="true"></i>${activeLabel}`;
     button.setAttribute("aria-pressed", "true");
-  };
-  utterance.onboundary = event => {
-    if (requestId !== speechRequestId || (event.name && event.name !== "word")) return;
-    const word = text.slice(event.charIndex).match(/^[a-z0-9]+/i)?.[0];
-    if (word) runFallbackWordMouth(word, Math.max(180, word.length * 68), requestId);
+    speechNote.textContent = "Speaking in clear Indian English with 3D gestures.";
   };
   utterance.onend = () => {
     if (requestId === speechRequestId) resetSampleSpeech(false);
@@ -1053,11 +1008,11 @@ async function speakText(text, button, activeLabel) {
     currentAudio.onplay = () => {
       if (requestId !== speechRequestId) return;
       scene.classList.add("is-speaking");
-      lipSync?.attachAudio(currentAudio, analyser);
-      lipSync?.startSpeaking(payload.words || []);
+      interviewerRobot?.attachAudio(currentAudio, analyser);
+      interviewerRobot?.startSpeaking();
       button.innerHTML = `<i class="bi bi-stop-fill me-2" aria-hidden="true"></i>${activeLabel}`;
       button.setAttribute("aria-pressed", "true");
-      speechNote.textContent = "Speaking in clear Indian English with matched lip sync.";
+      speechNote.textContent = "Speaking in clear Indian English with 3D gestures.";
     };
     currentAudio.onended = () => {
       if (requestId === speechRequestId) resetSampleSpeech(false);

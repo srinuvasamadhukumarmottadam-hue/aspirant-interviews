@@ -10,6 +10,7 @@
     "start": "node server.mjs"
   },
   "dependencies": {
+    "@splinetool/runtime": "^2.0.237",
     "msedge-tts": "^2.1.1"
   }
 }
