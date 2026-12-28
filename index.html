@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#08090c">
   <meta name="description" content="Prepare for interviews with subject-wise questions, sample answers, HR prompts and a short practice quiz.">
   <title>CareerLaunch | Interview Preparation</title>
 
@@ -13,6 +13,8 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="resume-studio.css">
+  <link rel="stylesheet" href="career-platform.css">
 </head>
 
 <body class="auth-checking">
@@ -129,10 +131,11 @@
       <div class="collapse navbar-collapse" id="navMenu">
         <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2 gap-xl-3">
           <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#career-hub">Career Hub</a>
+          <a class="nav-link" href="#resume-builder">Resume Studio</a>
           <a class="nav-link" href="#ai-interview">AI Interview</a>
           <a class="nav-link" href="#subjects">Subjects</a>
           <a class="nav-link" href="#practice">Practice</a>
-          <a class="nav-link" href="#hr">HR Interview</a>
           <button class="theme-toggle" id="themeToggle" data-theme-toggle type="button" aria-label="Switch to light theme">
             <i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle-label">Light theme</span>
           </button>
@@ -438,6 +441,149 @@
       </div>
     </section>
 
+    <section class="career-hub-section" id="career-hub" aria-labelledby="careerHubHeading">
+      <div class="container">
+        <div class="section-heading reveal compact-heading">
+          <span class="section-label">ASPIRANT INTERVIEWS &middot; SHARED CAREER INTELLIGENCE</span>
+          <h2 id="careerHubHeading">Your unified <span class="gradient-text">career readiness hub.</span></h2>
+          <p>One connected workspace for your profile, ATS resume upload check, curated fresher jobs, eligibility-checked skill matching, answer evaluation, and readiness score.</p>
+        </div>
+
+        <div class="career-hub-shell">
+          <header class="career-hub-topbar">
+            <div class="career-hub-brand">
+              <div class="career-hub-badge-icon" aria-hidden="true"><i class="bi bi-compass"></i></div>
+              <div>
+                <span class="section-label">CONTINUOUS STUDENT JOURNEY</span>
+                <h3>Aspirant Interviews &middot; Career Platform</h3>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="resume-ats-pill">
+                <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                Readiness: <strong id="careerHubReadinessValue">—</strong>
+              </span>
+              <a href="#resume-builder" class="studio-btn studio-btn-sm"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Resume Studio</a>
+              <a href="#ai-interview" class="studio-btn studio-btn-primary studio-btn-sm"><i class="bi bi-volume-up" aria-hidden="true"></i>3D Voice Room</a>
+            </div>
+          </header>
+
+          <nav class="career-hub-tabs" id="careerHubTabs" role="tablist" aria-label="Career platform modules">
+            <button type="button" class="hub-tab-btn is-active" role="tab" aria-selected="true" data-hub-tab="overview"><i class="bi bi-grid-1x2" aria-hidden="true"></i>Dashboard</button>
+            <button type="button" class="hub-tab-btn" role="tab" aria-selected="false" data-hub-tab="ats-checker"><i class="bi bi-shield-check" aria-hidden="true"></i>ATS Checker</button>
+            <button type="button" class="hub-tab-btn" role="tab" aria-selected="false" data-hub-tab="jobs"><i class="bi bi-briefcase" aria-hidden="true"></i>Job Explorer</button>
+            <button type="button" class="hub-tab-btn" role="tab" aria-selected="false" data-hub-tab="job-match"><i class="bi bi-bullseye" aria-hidden="true"></i>Smart Match</button>
+            <button type="button" class="hub-tab-btn" role="tab" aria-selected="false" data-hub-tab="interviews"><i class="bi bi-chat-dots" aria-hidden="true"></i>Mock Interviews</button>
+            <button type="button" class="hub-tab-btn" role="tab" aria-selected="false" data-hub-tab="readiness"><i class="bi bi-speedometer2" aria-hidden="true"></i>Readiness Score</button>
+            <button type="button" class="hub-tab-btn" role="tab" aria-selected="false" data-hub-tab="profile"><i class="bi bi-person-badge" aria-hidden="true"></i>My Profile</button>
+          </nav>
+
+          <div class="career-hub-body">
+            <div class="studio-status-banner" id="careerHubNotice" role="status" aria-live="polite" hidden></div>
+            <div class="d-flex flex-column gap-3" id="careerHubBody"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad resume-studio-section" id="resume-builder" aria-labelledby="resumeStudioHeading">
+      <div class="container">
+        <div class="section-heading reveal compact-heading">
+          <span class="section-label">ASPIRANT INTERVIEWS &middot; RESUME STUDIO</span>
+          <h2 id="resumeStudioHeading">Build a job-ready <span class="gradient-text">smart resume.</span></h2>
+          <p>Create ATS-ready resumes step by step, rewrite weak bullets with AI suggestions, match against job descriptions, and launch mock interviews straight from your resume.</p>
+        </div>
+
+        <div class="resume-journey-bar" id="resumeJourneyBar" aria-label="Student career journey">
+          <div class="journey-step-chip is-active" data-journey="0">
+            <span class="journey-step-num">01</span>
+            <div><strong>Create Resume</strong><small>Guided step-by-step editor</small></div>
+          </div>
+          <div class="journey-step-chip" data-journey="1">
+            <span class="journey-step-num">02</span>
+            <div><strong>Check ATS Score</strong><small>Fix gaps &amp; formatting</small></div>
+          </div>
+          <div class="journey-step-chip" data-journey="2">
+            <span class="journey-step-num">03</span>
+            <div><strong>Match Job Roles</strong><small>Find &amp; add missing skills</small></div>
+          </div>
+          <div class="journey-step-chip" data-journey="3">
+            <span class="journey-step-num">04</span>
+            <div><strong>Practice Questions</strong><small>Voice mock from resume</small></div>
+          </div>
+          <div class="journey-step-chip" data-journey="4">
+            <span class="journey-step-num">05</span>
+            <div><strong>Export &amp; Apply</strong><small>Clean PDF &amp; share link</small></div>
+          </div>
+        </div>
+
+        <div class="resume-studio-shell">
+          <header class="resume-studio-topbar">
+            <div class="resume-studio-meta">
+              <div class="resume-studio-icon" aria-hidden="true"><i class="bi bi-file-earmark-richtext"></i></div>
+              <div>
+                <span class="section-label">AI CAREER &amp; RESUME STUDIO</span>
+                <input
+                  type="text"
+                  id="resumeDocTitleInput"
+                  class="resume-doc-title-input"
+                  value="Software Engineer Fresher Resume"
+                  aria-label="Resume document title"
+                >
+              </div>
+            </div>
+            <div class="resume-studio-actions">
+              <span class="resume-ats-pill" id="resumeTopAtsPill" aria-live="polite">
+                <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                ATS Score: <strong id="resumeTopAtsScore">84</strong>/100
+              </span>
+              <button type="button" class="studio-btn" id="resumeSaveBtn"><i class="bi bi-cloud-check" aria-hidden="true"></i>Save</button>
+              <button type="button" class="studio-btn" id="resumeSaveVersionBtn"><i class="bi bi-clock-history" aria-hidden="true"></i>Snapshot</button>
+              <button type="button" class="studio-btn" id="resumeShareBtn"><i class="bi bi-share" aria-hidden="true"></i>Share Link</button>
+              <button type="button" class="studio-btn studio-btn-primary" id="resumeDownloadPdfBtn"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Download PDF</button>
+            </div>
+          </header>
+
+          <nav class="studio-nav-tabs" id="resumeStudioTabs" role="tablist" aria-label="Resume Studio sections">
+            <button type="button" class="studio-tab-btn is-active" role="tab" aria-selected="true" data-studio-tab="editor"><i class="bi bi-pencil-square" aria-hidden="true"></i>Builder</button>
+            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-studio-tab="writer"><i class="bi bi-stars" aria-hidden="true"></i>AI Writer &amp; LinkedIn</button>
+            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-studio-tab="ats"><i class="bi bi-shield-check" aria-hidden="true"></i>ATS &amp; Gap Check</button>
+            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-studio-tab="jobmatch"><i class="bi bi-bullseye" aria-hidden="true"></i>Job Match &amp; Advisor</button>
+            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-studio-tab="interview"><i class="bi bi-mic" aria-hidden="true"></i>Interview Prep</button>
+            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-studio-tab="resumes"><i class="bi bi-collection" aria-hidden="true"></i>My Resumes &amp; History</button>
+          </nav>
+
+          <div class="studio-workspace-grid">
+            <div class="studio-editor-pane">
+              <div class="studio-status-banner" id="resumeStudioNotice" role="status" aria-live="polite" hidden></div>
+              <div class="studio-pane-scroll" id="resumeStudioLeftPane"></div>
+            </div>
+
+            <div class="studio-preview-pane">
+              <div class="preview-controls-bar" aria-label="Template and preview appearance controls">
+                <div class="template-switcher" id="resumeTemplateSwitcher" role="group" aria-label="Choose resume template"></div>
+                <div class="preview-style-options">
+                  <div class="d-flex align-items-center gap-2" id="resumeAccentSwitcher" role="group" aria-label="Choose resume accent color"></div>
+                  <button type="button" class="studio-btn studio-btn-sm" id="resumeDensityBtn" aria-label="Toggle compact spacing">Compact</button>
+                </div>
+              </div>
+
+              <div class="resume-paper-frame">
+                <article
+                  class="resume-paper-sheet"
+                  id="resumePaperSheet"
+                  data-template="fresher"
+                  data-accent="slate"
+                  data-font-scale="standard"
+                  aria-label="Live A4 Resume Preview"
+                ></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section-pad" id="subjects">
       <div class="container">
         <div class="section-heading reveal">
@@ -555,6 +701,7 @@
               <a class="roadmap-step" href="#subjects"><span>1</span><div><strong>Choose a topic</strong><small>Start with a subject that matters to you.</small></div><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
               <a class="roadmap-step" href="#practice"><span>2</span><div><strong>Check what you know</strong><small>Use the short quiz and read the explanations.</small></div><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
               <a class="roadmap-step" href="#subjects" data-category-target="Career"><span>3</span><div><strong>Practise saying it clearly</strong><small>Build an answer from the HR prompts.</small></div><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              <a class="roadmap-step" href="#resume-builder"><span>4</span><div><strong>Build your ATS resume</strong><small>Create, score, and practice interview questions from your resume.</small></div><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
@@ -625,5 +772,7 @@
   <script type="module" src="hero-spline.js"></script>
   <script type="module" src="round-coach.js"></script>
   <script type="module" src="live-interview.js"></script>
+  <script type="module" src="resume-builder.js"></script>
+  <script type="module" src="career-platform.js"></script>
 </body>
 </html>

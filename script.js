@@ -624,6 +624,9 @@ function showQuizResult() {
   });
 
   result.insertBefore(feedback, result.querySelector("#restartQuiz"));
+  window.dispatchEvent(new CustomEvent("careerlaunch:quiz-completed", {
+    detail: { score: quizScore, total: quizQuestions.length }
+  }));
 }
 
 document.getElementById("restartQuiz").addEventListener("click", () => {
@@ -671,7 +674,7 @@ function applyTheme(theme) {
     if (label) label.textContent = isLight ? "Dark theme" : "Light theme";
     if (icon) icon.className = `bi ${isLight ? "bi-moon" : "bi-sun"}`;
   });
-  document.querySelector('meta[name="theme-color"]').content = isLight ? "#f4f6fc" : "#0b1020";
+  document.querySelector('meta[name="theme-color"]').content = isLight ? "#f6f7f5" : "#08090c";
 }
 
 applyTheme(savedTheme === "light" ? "light" : "dark");

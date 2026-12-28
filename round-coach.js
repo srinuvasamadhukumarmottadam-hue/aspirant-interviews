@@ -1158,6 +1158,57 @@ if (!SpeechRecognitionAPI) {
   });
 }
 
+window.startResumeInterview = (customTopic, autoPlay = true) => {
+  if (!customTopic || !Array.isArray(customTopic.prompts) || customTopic.prompts.length === 0) return;
+  const customId = "resume:tailored";
+  const normalized = {
+    id: customId,
+    group: "round",
+    data: {
+      tag: (customTopic.tag || "RESUME INTERVIEW").toUpperCase(),
+      persona: customTopic.persona || "technical",
+      interviewerProfile: "interviewer1",
+      interviewer: "Interview Assistant",
+      role: customTopic.role || "Tailored Resume Mock Interview",
+      prompts: customTopic.prompts,
+      adviceTitle: customTopic.adviceTitle || "Connect answers to your resume projects.",
+      advice: customTopic.advice || "Refer directly to the problem you solved, your technical contribution, and one measurable result from your resume.",
+      hint: customTopic.hint || "Keep it practical: state the project goal, the stack you used, and one outcome you verified.",
+      steps: Array.isArray(customTopic.steps) && customTopic.steps.length
+        ? customTopic.steps
+        : [
+            "Reference the exact project or skill from your resume.",
+            "Explain one technical choice and why you made it.",
+            "Share the result or what you learned."
+          ],
+      framework: customTopic.framework || "Project · Architecture · Action · Result"
+    }
+  };
+  const existingIdx = topicEntries.findIndex(entry => entry.id === customId);
+  let targetIdx;
+  if (existingIdx !== -1) {
+    topicEntries[existingIdx] = normalized;
+    const option = roundSelect?.querySelector(`option[value="${customId}"]`);
+    if (option) option.textContent = `Resume Mock · ${normalized.data.role}`;
+    targetIdx = existingIdx;
+  } else {
+    topicEntries.unshift(normalized);
+    if (roundSelect) {
+      let customGroup = roundSelect.querySelector('optgroup[data-custom-resume="true"]');
+      if (!customGroup) {
+        customGroup = document.createElement("optgroup");
+        customGroup.label = "Tailored Resume Interview";
+        customGroup.dataset.customResume = "true";
+        roundSelect.prepend(customGroup);
+      }
+      customGroup.replaceChildren(new Option(`Resume Mock · ${normalized.data.role}`, customId));
+    }
+    targetIdx = 0;
+  }
+  document.getElementById("ai-interview")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  selectTopic(targetIdx, 0, autoPlay);
+};
+
 window.addEventListener("careerlaunch:locked", () => {
   resetSampleSpeech();
 });

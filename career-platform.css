@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Aspirant Interviews — Unified 6-Module SaaS Career Platform Hub
+   ========================================================================== */
+
+.career-hub-section {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.career-hub-shell {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.career-hub-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.career-hub-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.career-hub-badge-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid var(--violet-border);
+  border-radius: 12px;
+  color: var(--violet-text);
+  background: var(--violet-soft);
+  font-size: 1.2rem;
+}
+
+.career-hub-brand h3 {
+  margin: 2px 0 0;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.career-hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.hub-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--muted);
+  background: transparent;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+
+.hub-tab-btn:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.hub-tab-btn.is-active {
+  color: var(--violet-text);
+  border-color: var(--violet-border);
+  background: var(--violet-soft);
+}
+
+.career-hub-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hub-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hub-kpi-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.hub-kpi-card small {
+  display: block;
+  color: var(--muted);
+  font-size: .74rem;
+  font-weight: 600;
+}
+
+.hub-kpi-card strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.hub-kpi-card span {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--violet-text);
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.hub-pipeline-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hub-pipeline-node {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+
+.hub-pipeline-node:hover {
+  border-color: var(--violet-border);
+  background: var(--violet-soft);
+}
+
+.hub-pipeline-node small {
+  display: block;
+  color: var(--violet-text);
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .6px;
+}
+
+.hub-pipeline-node strong {
+  display: block;
+  margin: 3px 0 2px;
+  color: var(--text);
+  font-size: .8rem;
+}
+
+.hub-pipeline-node span {
+  display: block;
+  color: var(--muted);
+  font-size: .68rem;
+}
+
+.hub-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.hub-panel-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.hub-panel-card h4 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.hub-disclaimer-note {
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  background: var(--surface);
+  font-size: .76rem;
+  line-height: 1.5;
+}
+
+.hub-disclaimer-note i {
+  color: var(--sky-text);
+  margin-right: 6px;
+}
+
+.hub-job-filters {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hub-job-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hub-job-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-job-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hub-job-card-head h5 {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.hub-job-card-head small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .76rem;
+}
+
+.hub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--violet-border);
+  border-radius: 999px;
+  color: var(--violet-text);
+  background: var(--violet-soft);
+  font-size: .7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hub-pill.is-eligible {
+  color: var(--text);
+  border-color: var(--mint-border);
+  background: var(--mint-soft);
+}
+
+.hub-pill.is-warning {
+  color: #ffd69e;
+  border-color: rgba(255, 202, 128, .4);
+  background: rgba(245, 173, 53, .1);
+}
+
+body[data-theme="light"] .hub-pill.is-warning {
+  color: #87520b;
+  border-color: rgba(220, 169, 77, .5);
+  background: #fff5e4;
+}
+
+.hub-job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.hub-job-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.hub-dropzone {
+  padding: 18px;
+  border: 1.5px dashed var(--violet-border);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.hub-dropzone p {
+  margin: 6px 0 10px;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.hub-rubric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.readiness-cat-card {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.readiness-cat-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.readiness-cat-card-head strong {
+  color: var(--text);
+  font-size: .84rem;
+}
+
+.readiness-cat-card-head span {
+  color: var(--violet-text);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1199.98px) {
+  .hub-pipeline-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hub-job-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hub-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hub-kpi-grid,
+  .hub-job-grid,
+  .hub-rubric-grid {
+    grid-template-columns: 1fr;
+  }
+  .hub-pipeline-strip,
+  .hub-job-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .career-hub-section {
+    display: none !important;
+  }
+}
